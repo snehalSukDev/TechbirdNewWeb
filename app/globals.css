@@ -1,0 +1,495 @@
+@import "tailwindcss";
+
+/* ── Design Tokens — AI Theme ── */
+:root {
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F1F5F9;
+  --color-border: #E2E8F0;
+  --color-border-interactive: #CBD5E1;
+  --color-text: #0F172A;
+  --color-muted: #475569;
+  --color-subtle: #94A3B8;
+  --color-blue: #2563EB;
+  --color-blue-dim: #DBEAFE;
+  --color-cyan: #06B6D4;
+  --color-cyan-dim: #CFFAFE;
+  --color-violet: #7C3AED;
+  --color-violet-dim: #EDE9FE;
+  --color-amber: #F59E0B;
+  --color-amber-dim: #FEF3C7;
+  --color-green: #10B981;
+  --color-green-dim: #D1FAE5;
+  --color-red: #EF4444;
+  --color-red-dim: #FEE2E2;
+  /* AI accent gradient endpoints */
+  --color-ai-start: #2563EB;
+  --color-ai-mid: #7C3AED;
+  --color-ai-end: #06B6D4;
+}
+
+[data-theme="dark"] {
+  --color-bg: #020617;
+  --color-surface: #0F172A;
+  --color-surface-2: #1E293B;
+  --color-border: #334155;
+  --color-border-interactive: #475569;
+  --color-text: #F1F5F9;
+  --color-muted: #94A3B8;
+  --color-subtle: #64748B;
+  --color-blue: #3B82F6;
+  --color-blue-dim: #1E3A5F;
+  --color-cyan: #22D3EE;
+  --color-cyan-dim: #164E63;
+  --color-violet: #A78BFA;
+  --color-violet-dim: #2E1065;
+  --color-amber: #FBBF24;
+  --color-amber-dim: #451A03;
+  --color-green: #34D399;
+  --color-green-dim: #064E3B;
+  --color-red: #F87171;
+  --color-red-dim: #450A0A;
+  --color-ai-start: #3B82F6;
+  --color-ai-mid: #A78BFA;
+  --color-ai-end: #22D3EE;
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-2: var(--color-surface-2);
+  --color-border: var(--color-border);
+  --color-border-interactive: var(--color-border-interactive);
+  --color-text: var(--color-text);
+  --color-muted: var(--color-muted);
+  --color-subtle: var(--color-subtle);
+  --color-blue: var(--color-blue);
+  --color-blue-dim: var(--color-blue-dim);
+  --color-cyan: var(--color-cyan);
+  --color-cyan-dim: var(--color-cyan-dim);
+  --color-violet: var(--color-violet);
+  --color-violet-dim: var(--color-violet-dim);
+  --color-amber: var(--color-amber);
+  --color-amber-dim: var(--color-amber-dim);
+  --color-green: var(--color-green);
+  --color-green-dim: var(--color-green-dim);
+  --color-red: var(--color-red);
+  --color-red-dim: var(--color-red-dim);
+
+  --font-display: var(--font-poppins);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+/* ── Base Styles ── */
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Custom cursor — hide native on fine-pointer devices ── */
+@media (pointer: fine) {
+  html, * {
+    cursor: none !important;
+  }
+}
+
+/* ── Fluid Typography ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* ── Selection — AI gradient ── */
+::selection {
+  background-color: var(--color-violet-dim);
+  color: var(--color-text);
+}
+
+/* ── Focus ── */
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Skip Nav ── */
+.skip-nav {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 100;
+  padding: 8px 16px;
+  background: var(--color-blue);
+  color: white;
+  border-radius: 0 0 8px 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: top 0.2s;
+}
+.skip-nav:focus {
+  top: 0;
+}
+
+/* ══════════════════════════════════════
+   AI THEME — Visual Effects
+   ══════════════════════════════════════ */
+
+/* ── AI Gradient Text ── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-ai-start), var(--color-ai-mid), var(--color-ai-end));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 5s ease-in-out infinite;
+}
+
+.gradient-text-static {
+  background: linear-gradient(135deg, var(--color-blue), var(--color-violet), var(--color-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ── AI Grid Pattern (subtle dot grid background) ── */
+.ai-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.5;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 70%);
+}
+
+[data-theme="dark"] .ai-grid {
+  opacity: 0.3;
+  background-image: radial-gradient(var(--color-border) 0.5px, transparent 0.5px);
+}
+
+/* ── AI Scan Line (horizontal sweep) ── */
+.ai-scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ai-scanline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-cyan), var(--color-violet), transparent);
+  opacity: 0.4;
+  animation: scan-sweep 6s ease-in-out infinite;
+}
+
+@keyframes scan-sweep {
+  0% { top: -2%; }
+  100% { top: 102%; }
+}
+
+/* ── Aurora Background — AI variant ── */
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.12;
+  animation: aurora-float 10s ease-in-out infinite alternate;
+}
+.aurora::before {
+  width: 45%;
+  height: 60%;
+  top: -15%;
+  left: -10%;
+  background: linear-gradient(135deg, var(--color-blue), var(--color-violet));
+}
+.aurora::after {
+  width: 40%;
+  height: 50%;
+  bottom: -10%;
+  right: -10%;
+  background: linear-gradient(135deg, var(--color-violet), var(--color-cyan));
+  animation-delay: -5s;
+  animation-direction: alternate-reverse;
+}
+
+[data-theme="dark"] .aurora::before,
+[data-theme="dark"] .aurora::after {
+  opacity: 0.18;
+}
+
+@keyframes aurora-float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, -40px) scale(1.15); }
+}
+
+/* ── AI Gradient Border ── */
+.ai-border {
+  position: relative;
+}
+.ai-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--color-blue), var(--color-violet), var(--color-cyan));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.ai-border:hover::before {
+  opacity: 1;
+}
+
+/* ── Glow Pulse — AI ── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px -4px var(--color-violet-dim), 0 0 8px -2px var(--color-cyan-dim); }
+  50% { box-shadow: 0 0 32px 0 var(--color-violet-dim), 0 0 16px 0 var(--color-cyan-dim); }
+}
+
+.glow-border {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* ── Neural Pulse — subtle breathing glow for AI-themed icons ── */
+@keyframes neural-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.neural-glow {
+  animation: neural-pulse 2.5s ease-in-out infinite;
+}
+
+/* ── Data Flow Line — animated dashed border ── */
+@keyframes data-flow {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 0; }
+}
+
+.data-flow-border {
+  background-image: linear-gradient(90deg, var(--color-cyan) 50%, transparent 50%);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+  animation: data-flow 1.5s linear infinite;
+}
+
+/* ── Shimmer effect for buttons ── */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+/* ── Service Row Hover Line ── */
+.service-row {
+  position: relative;
+}
+.service-row::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-blue), var(--color-violet), var(--color-cyan));
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.service-row:hover::after {
+  width: 100%;
+}
+
+/* ── Marquee ── */
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+@keyframes marquee-right {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0); }
+}
+
+/* ── Stagger Fade In ── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Smooth accordion ── */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* ── Footer Link Hover — underline grows from left ── */
+.footer-link {
+  position: relative;
+  text-decoration: none;
+}
+.footer-link::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-blue);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.footer-link:hover::after {
+  width: 100%;
+}
+
+/* ── Footer Link (dark variant) — underline grows from left ── */
+.footer-link-dark {
+  position: relative;
+  text-decoration: none;
+}
+.footer-link-dark::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(59,130,246,0.6), rgba(167,139,250,0.4));
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .footer-link-dark::after,
+.footer-link-dark:hover::after {
+  width: 100%;
+}
+
+/* ── Section Reveal Clip ── */
+.section-clip {
+  clip-path: inset(3% 2% 3% 2% round 16px);
+  transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.section-clip.revealed {
+  clip-path: inset(0% 0% 0% 0% round 0px);
+}
+
+/* ── Divider Line — grows from center on scroll ── */
+.divider-grow {
+  position: relative;
+}
+.divider-grow::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+  transform: translateX(-50%);
+  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.divider-grow.in-view::after {
+  width: 100%;
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Feature-island sections (Products Showcase, Team Trust) ── */
+:root {
+  --feature-bg: #F8FAFC;
+  --feature-card-bg: #FFFFFF;
+  --feature-card-surface: #F1F5F9;
+  --feature-border: rgba(15, 23, 42, 0.10);
+  --feature-border-subtle: rgba(15, 23, 42, 0.04);
+  --feature-text: #0F172A;
+  --feature-text-muted: rgba(15, 23, 42, 0.55);
+  --feature-text-dim: rgba(15, 23, 42, 0.35);
+  --feature-text-very-dim: rgba(15, 23, 42, 0.20);
+  --feature-tag-bg: rgba(15, 23, 42, 0.07);
+  --feature-dot-color: rgba(15, 23, 42, 0.40);
+  --footer-bg: #1E293B;
+}
+[data-theme="dark"] {
+  --feature-bg: #050B18;
+  --feature-card-bg: #111111;
+  --feature-card-surface: rgba(255, 255, 255, 0.03);
+  --feature-border: rgba(255, 255, 255, 0.06);
+  --feature-border-subtle: rgba(255, 255, 255, 0.04);
+  --feature-text: #F1F5F9;
+  --feature-text-muted: rgba(255, 255, 255, 0.50);
+  --feature-text-dim: rgba(255, 255, 255, 0.30);
+  --feature-text-very-dim: rgba(255, 255, 255, 0.20);
+  --feature-tag-bg: rgba(255, 255, 255, 0.08);
+  --feature-dot-color: rgba(167, 139, 250, 0.35);
+  --footer-bg: #050a14;
+}
+
+/* ── Container ── */
+.container-wide {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .container-wide { padding-inline: 2rem; }
+}
+@media (min-width: 1024px) {
+  .container-wide { padding-inline: 3rem; }
+}
